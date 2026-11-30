@@ -1,0 +1,1 @@
+activité singulier-pluriel
