@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Singulier – Pluriel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Singulier – Pluriel</h1>
+</header>
+<main>
+<h2>Choisis un exercice</h2>
+<div id="liste" class="grille">Chargement…</div>
+</main>
+<footer>
+<p>© 2026 – Plateforme d'exercices</p>
+</footer>
+<script>
+
+    fetch("exercices.json")
+
+      .then(r => r.json())
+
+      .then(exercices => {
+
+        const liste = document.getElementById("liste");
+
+        liste.innerHTML = "";
+
+        exercices.forEach(ex => {
+
+          const carte = document.createElement("a");
+
+          carte.className = "carte";
+
+          carte.href = ex.fichier;
+
+          carte.innerHTML = "<h3></h3><p></p>";
+
+          carte.querySelector("h3").textContent = ex.titre;
+
+          carte.querySelector("p").textContent = ex.description;
+
+          liste.appendChild(carte);
+
+        });
+
+      })
+
+      .catch(() => {
+
+        document.getElementById("liste").textContent = "Impossible de charger les exercices.";
+
+      });
+</script>
+</body>
+</html>
+ 
